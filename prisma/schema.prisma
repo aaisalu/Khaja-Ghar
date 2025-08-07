@@ -14,3 +14,65 @@ datasource db {
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
+
+model User {
+  id          Int          @id @default(autoincrement())
+  email       String       @unique
+  name        String?
+  role        UserRole     @default(CUSTOMER)
+  location    Location?
+  restaurants Restaurant[] @relation("UserRestaurantOwnership")
+  favorites   Favorite[]
+  ratings     Rating[]
+  createdAt   DateTime     @default(now())
+}
+
+enum UserRole {
+  CUSTOMER
+  OWNER
+  ADMIN
+}
+
+model Restaurant {
+  id        Int        @id @default(autoincrement())
+  name      String
+  cuisine   String
+  latitude  Float
+  longitude Float
+  rating    Float      @default(0)
+  ownerId   Int
+  owner     User       @relation("UserRestaurantOwnership", fields: [ownerId], references: [id])
+  favorites Favorite[]
+  ratings   Rating[]
+  createdAt DateTime   @default(now())
+}
+
+model Location {
+  id        Int   @id @default(autoincrement())
+  latitude  Float
+  longitude Float
+  userId    Int   @unique
+  user      User  @relation(fields: [userId], references: [id])
+}
+
+model Favorite {
+  id           Int        @id @default(autoincrement())
+  userId       Int
+  restaurantId Int
+  user         User       @relation(fields: [userId], references: [id])
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+
+  @@unique([userId, restaurantId])
+}
+
+model Rating {
+  id           Int        @id @default(autoincrement())
+  rating       Int
+  comment      String?
+  userId       Int
+  restaurantId Int
+  user         User       @relation(fields: [userId], references: [id])
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+
+  @@unique([userId, restaurantId])
+}
