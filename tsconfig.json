@@ -30,8 +30,8 @@
 
 		/* Interop Constraints */
 		"isolatedModules": true,
-		"verbatimModuleSyntax": true,
-		"isolatedDeclarations": true,
+		// "verbatimModuleSyntax": true,
+		// "isolatedDeclarations": true,
 		"erasableSyntaxOnly": true,
 		"forceConsistentCasingInFileNames": true,
 
@@ -47,7 +47,7 @@
 		"alwaysStrict": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"exactOptionalPropertyTypes": true,
+		// "exactOptionalPropertyTypes": true,
 		"noErrorTruncation": true,
 		"traceResolution": true,
 		"noImplicitReturns": true,

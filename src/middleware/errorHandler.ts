@@ -1,0 +1,22 @@
+import { Request, Response } from 'express';
+import { ResponseUtil } from '../utils/response.ts';
+import { ApiError } from '../types/api.types.ts';
+
+export const errorHandler = (err: ApiError, req: Request, res: Response) => {
+  console.error('Error:', {
+    message: err.message,
+    stack: err.stack,
+    path: req.path,
+    method: req.method,
+    timestamp: new Date().toISOString(),
+  });
+
+  const statusCode = err.statusCode || 500;
+  const message = statusCode === 500 ? 'Internal Server Error' : err.message;
+
+  return ResponseUtil.error(res, message, statusCode);
+};
+
+export const notFound = (req: Request, res: Response) => {
+  return ResponseUtil.notFound(res, `Route ${req.path} not found`);
+};
