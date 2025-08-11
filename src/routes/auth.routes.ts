@@ -1,8 +1,9 @@
 import { Router } from 'express';
+
 import { AuthController } from '../controllers/auth.controller.ts';
-import { validate } from '../middleware/validation.ts';
 import { authenticate } from '../middleware/auth.ts';
 import { authLimiter } from '../middleware/rateLimiter.ts';
+import { validate } from '../middleware/validation.ts';
 import {
   registerSchema,
   loginSchema,

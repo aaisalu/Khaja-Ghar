@@ -1,7 +1,9 @@
-import { Response } from 'express';
+
 import { UserService } from '../services/user.service.ts';
 import { ResponseUtil } from '../utils/response.ts';
-import { AuthenticatedRequest, PaginationQuery } from '../types/api.types.ts';
+
+import type { AuthenticatedRequest, PaginationQuery } from '../types/api.types.ts';
+import type { Response } from 'express';
 
 export class UserController {
   static async updateProfile(req: AuthenticatedRequest, res: Response) {

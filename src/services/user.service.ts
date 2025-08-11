@@ -1,6 +1,7 @@
 import { prisma } from '../config/database.js';
 import { hashPassword, comparePassword } from '../utils/argon.ts';
-import { UserRole } from '../generated/prisma/index.js';
+
+import type { UserRole } from '../generated/prisma/index.js';
 
 interface UpdateUserData {
   name?: string;
@@ -35,7 +36,7 @@ export class UserService {
       }
     }
 
-    const user = await prisma.user.update({
+    return await prisma.user.update({
       where: { id: userId },
       data: {
         ...data,
@@ -53,8 +54,6 @@ export class UserService {
         location: true,
       },
     });
-
-    return user;
   }
 
   static async updateLocation(userId: number, locationData: LocationData) {
@@ -269,7 +268,7 @@ export class UserService {
     const hashedPassword = await hashPassword(data.password);
 
     // Create user
-    const user = await prisma.user.create({
+    return await prisma.user.create({
       data: {
         email: data.email,
         password: hashedPassword,
@@ -288,8 +287,6 @@ export class UserService {
         emailVerified: true,
       },
     });
-
-    return user;
   }
 
   // NEW: Update User (Admin)
@@ -316,7 +313,7 @@ export class UserService {
       }
     }
 
-    const user = await prisma.user.update({
+    return await prisma.user.update({
       where: { id: userId },
       data: {
         ...data,
@@ -333,8 +330,6 @@ export class UserService {
         emailVerified: true,
       },
     });
-
-    return user;
   }
 
   // NEW: Delete User (Admin)
@@ -366,7 +361,7 @@ export class UserService {
       throw new Error('User not found');
     }
 
-    const updatedUser = await prisma.user.update({
+    return await prisma.user.update({
       where: { id: userId },
       data: {
         isActive: !user.isActive,
@@ -381,8 +376,6 @@ export class UserService {
         updatedAt: true,
       },
     });
-
-    return updatedUser;
   }
 
   // NEW: Delete Own Account

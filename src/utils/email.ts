@@ -1,6 +1,8 @@
-import { config } from '../config/env.ts';
-import nodemailer from 'nodemailer';
 import crypto from 'crypto';
+
+import nodemailer from 'nodemailer';
+
+import { config } from '../config/env.ts';
 
 // Generate secure random token
 export const generateResetToken = (): string => {

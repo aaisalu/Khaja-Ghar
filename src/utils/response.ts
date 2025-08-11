@@ -1,5 +1,6 @@
-import { Response } from 'express';
-import { ApiResponse } from '../types/api.types.ts';
+import type { ApiResponse } from '../types/api.types.ts';
+import type { Response } from 'express';
+
 
 export class ResponseUtil {
   static success<T>(

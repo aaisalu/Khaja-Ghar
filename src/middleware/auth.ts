@@ -1,9 +1,11 @@
-import { Response, NextFunction } from 'express';
+import { prisma } from '../config/database.js';
 import { verifyToken } from '../utils/jwt.ts';
 import { ResponseUtil } from '../utils/response.ts';
-import { AuthenticatedRequest } from '../types/api.types.ts';
-import { UserRole } from '../generated/prisma/index.ts';
-import { prisma } from '../config/database.js';
+
+import type { UserRole } from '../generated/prisma/index.ts';
+import type { AuthenticatedRequest } from '../types/api.types.ts';
+import type { Response, NextFunction } from 'express';
+
 
 export const authenticate = async (
   req: AuthenticatedRequest,
@@ -13,12 +15,12 @@ export const authenticate = async (
   try {
     const authHeader = req.headers.authorization;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    if (!authHeader?.startsWith('Bearer ')) {
       ResponseUtil.unauthorized(res, 'No token provided');
       return;
     }
 
-    const token = authHeader.substring(7);
+    const token = authHeader.slice(7);
 
     if (!token) {
       ResponseUtil.unauthorized(res, 'Invalid token format');
@@ -64,7 +66,7 @@ export const authenticate = async (
   } catch (error) {
     console.error('Authentication error:', error);
     ResponseUtil.unauthorized(res, 'Invalid token');
-    return;
+    
   }
 };
 

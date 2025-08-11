@@ -1,7 +1,9 @@
 // Updated validation.ts middleware
-import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
+
 import { ResponseUtil } from '../utils/response.ts';
+
+import type { Request, Response, NextFunction } from 'express';
 
 // Validate request body
 export const validate = (schema: z.ZodSchema) => {

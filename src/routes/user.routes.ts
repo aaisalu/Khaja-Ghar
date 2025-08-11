@@ -1,6 +1,8 @@
 // Updated user.routes.ts
 import { Router } from 'express';
+
 import { UserController } from '../controllers/user.controller.ts';
+import { UserRole } from '../generated/prisma/index.js';
 import { authenticate, authorize } from '../middleware/auth.ts';
 import {
   validate,
@@ -16,7 +18,6 @@ import {
   paginationQuerySchema,
   deleteAccountSchema,
 } from '../utils/validation.schemas.ts';
-import { UserRole } from '../generated/prisma/index.js';
 
 const router = Router();
 // All user routes require authentication

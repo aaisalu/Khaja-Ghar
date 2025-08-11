@@ -1,9 +1,10 @@
 import { prisma } from '../config/database.js';
-import { hashPassword, comparePassword } from '../utils/argon.ts';
-import { generateToken, verifyToken } from '../utils/jwt.js';
-import { generateResetToken, sendEmail } from '../utils/email.ts';
 import { UserRole } from '../generated/prisma/index.js';
-import {
+import { hashPassword, comparePassword } from '../utils/argon.ts';
+import { generateResetToken, sendEmail } from '../utils/email.ts';
+import { generateToken, verifyToken } from '../utils/jwt.js';
+
+import type {
   RegisterRequest,
   LoginRequest,
   AuthResponse,

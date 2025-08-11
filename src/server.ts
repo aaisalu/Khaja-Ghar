@@ -1,6 +1,6 @@
 import app from './app.ts';
-import { config } from './config/env.ts';
 import { prisma } from './config/database.ts';
+import { config } from './config/env.ts';
 
 const startServer = async () => {
   try {

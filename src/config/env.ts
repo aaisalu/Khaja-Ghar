@@ -1,5 +1,5 @@
-import { z } from 'zod';
 import dotenv from 'dotenv';
+import { z } from 'zod';
 
 dotenv.config();
 
@@ -27,7 +27,7 @@ const envVars = envSchema.parse(process.env);
 
 export const config = {
   env: envVars.NODE_ENV,
-  port: parseInt(envVars.PORT, 10),
+  port: Number.parseInt(envVars.PORT, 10),
   database: {
     url: envVars.DATABASE_URL,
     directUrl: envVars.DIRECT_URL,
@@ -37,13 +37,13 @@ export const config = {
     expiresIn: envVars.JWT_EXPIRES_IN,
   },
   argon: {
-    memoryCost: parseInt(envVars.ARGON_MEMORY_COST, 10),
-    timeCost: parseInt(envVars.ARGON_TIME_COST, 10),
-    parallelism: parseInt(envVars.ARGON_PARALLELISM, 10),
+    memoryCost: Number.parseInt(envVars.ARGON_MEMORY_COST, 10),
+    timeCost: Number.parseInt(envVars.ARGON_TIME_COST, 10),
+    parallelism: Number.parseInt(envVars.ARGON_PARALLELISM, 10),
   },
   email: {
     host: envVars.SMTP_HOST,
-    port: parseInt(envVars.SMTP_PORT, 10),
+    port: Number.parseInt(envVars.SMTP_PORT, 10),
     user: envVars.SMTP_USER,
     pass: envVars.SMTP_PASS,
     frontendUrl: envVars.FRONTEND_URL,

@@ -1,5 +1,6 @@
-import { Request } from 'express';
-import { JWTPayload } from './auth.types.ts';
+import type { JWTPayload } from './auth.types.ts';
+import type { Request } from 'express';
+
 
 export interface AuthenticatedRequest extends Request {
   user?: JWTPayload;

@@ -1,9 +1,10 @@
-import express from 'express';
 import cors from 'cors';
+import express from 'express';
 import helmet from 'helmet';
+
 import corsOptions from './config/cors.ts';
-import { generalLimiter } from './middleware/rateLimiter.ts';
 import { errorHandler } from './middleware/errorHandler.ts';
+import { generalLimiter } from './middleware/rateLimiter.ts';
 import routes from './routes/index.ts';
 
 const app = express();
@@ -20,7 +21,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Request logging (development only)
-if (process.env['NODE_ENV'] === 'development') {
+if (process.env.NODE_ENV === 'development') {
   app.use((req, _, next) => {
     console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
     next();

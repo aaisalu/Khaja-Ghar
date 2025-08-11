@@ -27,6 +27,8 @@ export default [
       'tmp/**',
       '.cache/**',
       'logs/**',
+      'eslint.config.ts',
+      '.prettierrc.js',
     ],
   },
 
@@ -81,7 +83,6 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-non-null-assertion': 'warn',
-      '@typescript-eslint/prefer-const': 'error',
       '@typescript-eslint/no-var-requires': 'error',
       '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -140,7 +141,7 @@ export default [
 
       // SonarJS rules (code quality)
       'sonarjs/cognitive-complexity': ['error', 15],
-      'sonarjs/no-duplicate-string': ['error', 3],
+      'sonarjs/no-duplicate-string': ['error', { threshold: 3 }],
       'sonarjs/no-identical-functions': 'error',
       'sonarjs/prefer-immediate-return': 'error',
       'sonarjs/prefer-object-literal': 'error',
@@ -171,11 +172,10 @@ export default [
       ],
       'unicorn/import-style': 'error',
       'unicorn/new-for-builtins': 'error',
-      'unicorn/no-array-instanceof': 'error',
+      'unicorn/no-instanceof-array': 'error',
       'unicorn/no-console-spaces': 'error',
       'unicorn/no-for-loop': 'error',
       'unicorn/no-hex-escape': 'error',
-      'unicorn/no-instanceof-array': 'error',
       'unicorn/no-new-buffer': 'error',
       'unicorn/no-unsafe-regex': 'off',
       'unicorn/number-literal-case': 'error',
@@ -242,7 +242,6 @@ export default [
       'no-else-return': 'error',
       'no-useless-return': 'error',
       'no-useless-concat': 'error',
-      'no-useless-template-literals': 'error',
       'no-duplicate-imports': 'off', // Handled by import/no-duplicates
       'sort-imports': 'off', // Handled by import/order
       curly: ['error', 'all'],

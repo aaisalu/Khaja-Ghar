@@ -1,7 +1,9 @@
-import { Request, Response } from 'express';
+
 import { AuthService } from '../services/auth.service.ts';
 import { ResponseUtil } from '../utils/response.ts';
-import { AuthenticatedRequest } from '../types/api.types.ts';
+
+import type { AuthenticatedRequest } from '../types/api.types.ts';
+import type { Request, Response } from 'express';
 
 export class AuthController {
   static async register(req: Request, res: Response) {
@@ -99,7 +101,7 @@ export class AuthController {
 
   static async verifyEmail(req: Request, res: Response) {
     try {
-      const token = req.params.token;
+      const {token} = req.params;
 
       if (!token) {
         return ResponseUtil.error(res, 'Token is required', 400);

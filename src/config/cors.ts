@@ -1,5 +1,7 @@
-import { CorsOptions } from 'cors';
 import { config } from './env.ts';
+
+import type { CorsOptions } from 'cors';
+
 
 const corsOptions: CorsOptions = {
   origin: (origin, callback) => {

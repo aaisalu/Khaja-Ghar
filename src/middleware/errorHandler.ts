@@ -1,6 +1,8 @@
-import { Request, Response, NextFunction } from 'express';
+
 import { ResponseUtil } from '../utils/response.ts';
-import { ApiError } from '../types/api.types.ts';
+
+import type { ApiError } from '../types/api.types.ts';
+import type { Request, Response, NextFunction } from 'express';
 
 export const errorHandler = (
   err: ApiError,

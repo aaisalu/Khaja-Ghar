@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import { UserRole } from '../generated/prisma/index.js';
 
 const userRoleValues = Object.values(UserRole) as [string, ...string[]];
@@ -116,7 +117,7 @@ export const paginationQuerySchema = z.object({
     .union([z.string(), z.number()])
     .optional()
     .transform(val => {
-      const parsed = parseInt(String(val ?? '1'), 10);
+      const parsed = Number.parseInt(String(val ?? '1'), 10);
       return isNaN(parsed) ? 1 : parsed;
     })
     .refine(val => val > 0, { message: 'Page must be greater than 0' })
@@ -125,7 +126,7 @@ export const paginationQuerySchema = z.object({
     .union([z.string(), z.number()])
     .optional()
     .transform(val => {
-      const parsed = parseInt(String(val ?? '10'), 10);
+      const parsed = Number.parseInt(String(val ?? '10'), 10);
       return isNaN(parsed) ? 10 : parsed;
     })
     .refine(val => val > 0 && val <= 100, {
@@ -161,13 +162,13 @@ export const searchSchema = z.object({
     .string()
     .optional()
     .default('1')
-    .transform(val => parseInt(val, 10))
+    .transform(val => Number.parseInt(val, 10))
     .refine(val => val > 0, { message: 'Page must be greater than 0' }),
   limit: z
     .string()
     .optional()
     .default('10')
-    .transform(val => parseInt(val, 10))
+    .transform(val => Number.parseInt(val, 10))
     .refine(val => val > 0 && val <= 100, {
       message: 'Limit must be between 1 and 100',
     }),
@@ -178,7 +179,7 @@ export const idParamSchema = z.object({
   id: z
     .string()
     .regex(/^\d+$/, { message: 'ID must be a number' })
-    .transform(val => parseInt(val, 10))
+    .transform(val => Number.parseInt(val, 10))
     .refine(val => val > 0, { message: 'ID must be a positive number' }),
 });
 
