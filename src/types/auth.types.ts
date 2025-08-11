@@ -18,6 +18,8 @@ export interface AuthResponse {
     email: string;
     name: string | null;
     role: UserRole;
+    isActive?: boolean;
+    emailVerified?: boolean;
   };
   token: string;
 }
@@ -28,4 +30,18 @@ export interface JWTPayload {
   role: UserRole;
   iat?: number;
   exp?: number;
+}
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+}
+
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
 }

@@ -1,8 +1,13 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { ResponseUtil } from '../utils/response.ts';
 import { ApiError } from '../types/api.types.ts';
 
-export const errorHandler = (err: ApiError, req: Request, res: Response) => {
+export const errorHandler = (
+  err: ApiError,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
   console.error('Error:', {
     message: err.message,
     stack: err.stack,

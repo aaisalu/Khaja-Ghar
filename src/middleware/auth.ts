@@ -3,6 +3,7 @@ import { verifyToken } from '../utils/jwt.ts';
 import { ResponseUtil } from '../utils/response.ts';
 import { AuthenticatedRequest } from '../types/api.types.ts';
 import { UserRole } from '../generated/prisma/index.ts';
+import { prisma } from '../config/database.js';
 
 export const authenticate = async (
   req: AuthenticatedRequest,
@@ -18,11 +19,50 @@ export const authenticate = async (
     }
 
     const token = authHeader.substring(7);
+
+    if (!token) {
+      ResponseUtil.unauthorized(res, 'Invalid token format');
+      return;
+    }
+
     const decoded = verifyToken(token);
 
-    req.user = decoded;
+    if (!decoded) {
+      ResponseUtil.unauthorized(res, 'Invalid token');
+      return;
+    }
+
+    // Optional: Verify user still exists and is active
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.userId },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isActive: true,
+        emailVerified: true,
+      },
+    });
+
+    if (!user) {
+      ResponseUtil.unauthorized(res, 'User not found');
+      return;
+    }
+
+    if (!user.isActive) {
+      ResponseUtil.unauthorized(res, 'Account is deactivated');
+      return;
+    }
+
+    req.user = {
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+    };
+
     return next();
   } catch (error) {
+    console.error('Authentication error:', error);
     ResponseUtil.unauthorized(res, 'Invalid token');
     return;
   }

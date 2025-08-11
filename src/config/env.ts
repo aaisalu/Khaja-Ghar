@@ -15,6 +15,12 @@ const envSchema = z.object({
   ARGON_MEMORY_COST: z.string().default('65536'),
   ARGON_TIME_COST: z.string().default('4'),
   ARGON_PARALLELISM: z.string().default('1'),
+  SMTP_HOST: z.string(),
+  SMTP_PORT: z.string(),
+  SMTP_USER: z.string(),
+  SMTP_PASS: z.string(),
+  FRONTEND_URL: z.string().default('http://localhost:3000'),
+  FROM_EMAIL: z.string().default('noreply@restaurant-app.com'),
 });
 
 const envVars = envSchema.parse(process.env);
@@ -34,5 +40,13 @@ export const config = {
     memoryCost: parseInt(envVars.ARGON_MEMORY_COST, 10),
     timeCost: parseInt(envVars.ARGON_TIME_COST, 10),
     parallelism: parseInt(envVars.ARGON_PARALLELISM, 10),
+  },
+  email: {
+    host: envVars.SMTP_HOST,
+    port: parseInt(envVars.SMTP_PORT, 10),
+    user: envVars.SMTP_USER,
+    pass: envVars.SMTP_PASS,
+    frontendUrl: envVars.FRONTEND_URL,
+    fromEmail: envVars.FROM_EMAIL,
   },
 } as const;

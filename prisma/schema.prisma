@@ -9,65 +9,93 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model User {
-  id          Int          @id @default(autoincrement())
-  email       String       @unique
-  password    String
-  name        String?
-  role        UserRole     @default(CUSTOMER)
-  location    Location?
-  restaurants Restaurant[] @relation("UserRestaurantOwnership")
-  favorites   Favorite[]
-  ratings     Rating[]
-  createdAt   DateTime     @default(now())
-}
-
 enum UserRole {
-  CUSTOMER
+  USER
   OWNER
   ADMIN
 }
 
-model Restaurant {
-  id        Int        @id @default(autoincrement())
-  name      String
-  cuisine   String
-  latitude  Float
-  longitude Float
-  rating    Float      @default(0)
-  ownerId   Int
-  owner     User       @relation("UserRestaurantOwnership", fields: [ownerId], references: [id])
-  favorites Favorite[]
-  ratings   Rating[]
-  createdAt DateTime   @default(now())
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Authentication & Security fields
+  isActive                 Boolean   @default(true)
+  emailVerified            Boolean   @default(false)
+  lastLogin                DateTime?
+  passwordResetToken       String?
+  passwordResetExpires     DateTime?
+  emailVerificationToken   String?
+  emailVerificationExpires DateTime?
+
+  // Relationships
+  location    Location?
+  restaurants Restaurant[]
+  favorites   Favorite[]
+  ratings     Rating[]
+
+  @@map("users")
 }
 
 model Location {
-  id        Int   @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
   latitude  Float
   longitude Float
-  userId    Int   @unique
-  user      User  @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("locations")
+}
+
+model Restaurant {
+  id        Int      @id @default(autoincrement())
+  name      String
+  cuisine   String
+  rating    Float?
+  ownerId   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner     User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  favorites Favorite[]
+  ratings   Rating[]
+
+  @@map("restaurants")
 }
 
 model Favorite {
-  id           Int        @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   userId       Int
   restaurantId Int
-  user         User       @relation(fields: [userId], references: [id])
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
 
   @@unique([userId, restaurantId])
+  @@map("favorites")
 }
 
 model Rating {
-  id           Int        @id @default(autoincrement())
-  rating       Int
-  comment      String?
+  id           Int      @id @default(autoincrement())
   userId       Int
   restaurantId Int
-  user         User       @relation(fields: [userId], references: [id])
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  rating       Int // 1-5 stars
+  comment      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
 
   @@unique([userId, restaurantId])
+  @@map("ratings")
 }
