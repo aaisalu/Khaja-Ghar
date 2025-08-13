@@ -1,8 +1,10 @@
-
 import { UserService } from '../services/user.service.ts';
 import { ResponseUtil } from '../utils/response.ts';
 
-import type { AuthenticatedRequest, PaginationQuery } from '../types/api.types.ts';
+import type {
+  AuthenticatedRequest,
+  PaginationQuery,
+} from '../types/api.types.ts';
 import type { Response } from 'express';
 
 export class UserController {

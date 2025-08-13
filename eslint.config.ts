@@ -29,6 +29,7 @@ export default [
       'logs/**',
       'eslint.config.ts',
       '.prettierrc.js',
+      'src/generated/**',
     ],
   },
 

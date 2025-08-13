@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { authLimiter } from '../middleware/rateLimiter.ts';
 
 import authRoutes from './auth.routes.ts';
+import restaurantRoutes from './restaurant.routes.ts';
 import userRoutes from './user.routes.ts';
 
 const router = Router();
@@ -19,5 +20,6 @@ router.get('/health', (_, res) => {
 // API routes
 router.use('/auth', authLimiter, authRoutes);
 router.use('/users', userRoutes);
+router.use('/restaurants', restaurantRoutes);
 
 export default router;

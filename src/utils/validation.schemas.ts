@@ -194,3 +194,124 @@ export const deleteAccountSchema = z.object({
 export const resendVerificationSchema = z.object({
   email: z.string().email({ message: 'Invalid email format' }),
 });
+
+// Restaurant Schemas
+export const createRestaurantSchema = z.object({
+  name: z
+    .string()
+    .min(2, { message: 'Restaurant name must be at least 2 characters' })
+    .max(100, { message: 'Restaurant name must be less than 100 characters' })
+    .trim(),
+  cuisine: z
+    .string()
+    .min(2, { message: 'Cuisine type must be at least 2 characters' })
+    .max(50, { message: 'Cuisine type must be less than 50 characters' })
+    .trim(),
+});
+
+export const updateRestaurantSchema = z
+  .object({
+    name: z
+      .string()
+      .min(2, { message: 'Restaurant name must be at least 2 characters' })
+      .max(100, { message: 'Restaurant name must be less than 100 characters' })
+      .trim()
+      .optional(),
+    cuisine: z
+      .string()
+      .min(2, { message: 'Cuisine type must be at least 2 characters' })
+      .max(50, { message: 'Cuisine type must be less than 50 characters' })
+      .trim()
+      .optional(),
+  })
+  .strict()
+  .refine(data => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided for update',
+  });
+
+// Rating Schemas
+export const createRatingSchema = z.object({
+  rating: z
+    .number()
+    .int({ message: 'Rating must be a whole number' })
+    .min(1, { message: 'Rating must be at least 1' })
+    .max(5, { message: 'Rating must be at most 5' }),
+  comment: z
+    .string()
+    .max(500, { message: 'Comment must be less than 500 characters' })
+    .trim()
+    .optional(),
+});
+
+export const updateRatingSchema = z.object({
+  rating: z
+    .number()
+    .int({ message: 'Rating must be a whole number' })
+    .min(1, { message: 'Rating must be at least 1' })
+    .max(5, { message: 'Rating must be at most 5' }),
+  comment: z
+    .string()
+    .max(500, { message: 'Comment must be less than 500 characters' })
+    .trim()
+    .optional(),
+});
+
+// Search and Filter Schemas
+export const restaurantSearchQuerySchema = z.object({
+  page: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform(val => {
+      const parsed = Number.parseInt(String(val ?? '1'), 10);
+      return isNaN(parsed) ? 1 : parsed;
+    })
+    .refine(val => val > 0, { message: 'Page must be greater than 0' })
+    .default(1),
+  limit: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform(val => {
+      const parsed = Number.parseInt(String(val ?? '10'), 10);
+      return isNaN(parsed) ? 10 : parsed;
+    })
+    .refine(val => val > 0 && val <= 50, {
+      message: 'Limit must be between 1 and 50',
+    })
+    .default(10),
+  search: z
+    .string()
+    .min(1, { message: 'Search query must not be empty' })
+    .max(100, { message: 'Search query must be less than 100 characters' })
+    .trim()
+    .optional(),
+  cuisine: z
+    .string()
+    .min(1, { message: 'Cuisine filter must not be empty' })
+    .max(50, { message: 'Cuisine filter must be less than 50 characters' })
+    .trim()
+    .optional(),
+});
+
+// Restaurant-specific pagination (with smaller limit for performance)
+export const restaurantPaginationQuerySchema = z.object({
+  page: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform(val => {
+      const parsed = Number.parseInt(String(val ?? '1'), 10);
+      return isNaN(parsed) ? 1 : parsed;
+    })
+    .refine(val => val > 0, { message: 'Page must be greater than 0' })
+    .default(1),
+  limit: z
+    .union([z.string(), z.number()])
+    .optional()
+    .transform(val => {
+      const parsed = Number.parseInt(String(val ?? '10'), 10);
+      return isNaN(parsed) ? 10 : parsed;
+    })
+    .refine(val => val > 0 && val <= 50, {
+      message: 'Limit must be between 1 and 50',
+    })
+    .default(10),
+});
